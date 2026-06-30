@@ -1,106 +1,158 @@
 # PreCog Recruitment Task 2026 – Graphs
 
-# Knowledge Graph Embeddings using TransE on FB15k-237
+# Knowledge Graph Embeddings on FB15k-237
+### Implementations of TransE and DistMult
 
 ## Project Overview
 
 This repository contains my submission for the **PreCog Recruitment Task 2026 (Graphs Theme)**.
 
-The objective of this project is to implement the **TransE (Translating Embeddings)** model for **Knowledge Graph Link Prediction** using the **FB15k-237** dataset.
+The project focuses on implementing **Knowledge Graph Embedding (KGE)** models for **Link Prediction** using the **FB15k-237** dataset.
 
-The project was implemented using **PyTorch** and **PyTorch Geometric**, and trained in **Google Colab**.
+Implemented models:
+
+- ✅ TransE (Main Task)
+- ✅ DistMult (Bonus Task)
+
+The implementations were developed using **PyTorch**, **PyTorch Geometric**, and **Google Colab**.
 
 ---
 
 # Problem Statement
 
-Knowledge graphs represent facts as triples:
+Knowledge graphs represent information as triples:
 
+```
 (Head Entity, Relation, Tail Entity)
+```
 
 Example:
 
-* (Paris, CapitalOf, France)
-* (Steve Jobs, FounderOf, Apple)
+- (Paris, CapitalOf, France)
+- (Steve Jobs, FounderOf, Apple)
 
-The objective of link prediction is to infer missing entities or relationships in a knowledge graph.
-
-TransE represents entities and relations as vectors such that:
-
-**h + r ≈ t**
-
-where:
-
-* h = Head entity
-* r = Relation
-* t = Tail entity
+The objective of **link prediction** is to infer missing entities or relations from incomplete triples.
 
 ---
 
 # Dataset
 
-**Dataset:** FB15k-237
+Dataset used:
 
-The dataset was loaded using PyTorch Geometric.
+**FB15k-237**
 
-Dataset Statistics
+Loaded using **PyTorch Geometric**.
 
-| Property           |   Count |
-| ------------------ | ------: |
-| Entities           |  14,541 |
-| Relations          |     237 |
-| Training Triples   | 272,115 |
-| Validation Triples |  17,535 |
-| Test Triples       |  20,466 |
+## Dataset Statistics
+
+| Property | Count |
+|-----------|-------:|
+| Entities | 14,541 |
+| Relations | 237 |
+| Training Triples | 272,115 |
+| Validation Triples | 17,535 |
+| Test Triples | 20,466 |
 
 ---
 
-# Model
+# Models Implemented
 
-The implemented model is **TransE**, which learns embeddings for entities and relations by minimizing the distance
+## 1. TransE
 
-d(h,r,t) = ||h + r − t||₂
+TransE models relations as translations in the embedding space.
 
-Training uses
+\[
+h + r \approx t
+\]
 
-* Margin Ranking Loss
-* Negative Sampling
-* SGD Optimizer
+Distance function:
+
+\[
+d(h,r,t)=||h+r-t||_2
+\]
+
+Training uses:
+
+- Margin Ranking Loss
+- Negative Sampling
+- SGD Optimizer
+
+---
+
+## 2. DistMult (Bonus)
+
+DistMult represents relations using a bilinear scoring function.
+
+Score function:
+
+\[
+f(h,r,t)=\sum_i h_i r_i t_i
+\]
+
+Characteristics:
+
+- Bilinear embedding model
+- Efficient training
+- Suitable for symmetric relations
 
 ---
 
 # Experimental Setup
 
-| Parameter           | Value |
-| ------------------- | ----- |
-| Embedding Dimension | 50    |
-| Optimizer           | SGD   |
-| Learning Rate       | 0.01  |
-| Epochs              | 10    |
-| Batch Size          | 128   |
-| Margin              | 1.0   |
+| Parameter | Value |
+|-----------|------:|
+| Embedding Dimension | 50 |
+| Optimizer | SGD |
+| Learning Rate | 0.01 |
+| Epochs | 10 |
+| Batch Size | 128 |
+| Margin (TransE) | 1.0 |
 
 ---
 
 # Results
 
-## Validation
+## TransE
 
-| Metric  |  Score |
-| ------- | -----: |
-| MRR     | 0.2532 |
-| MR      | 387.16 |
-| Hits@1  | 0.1831 |
+### Validation
+
+| Metric | Score |
+|---------|------:|
+| MRR | 0.2532 |
+| MR | 387.16 |
+| Hits@1 | 0.1831 |
 | Hits@10 | 0.4001 |
 
-## Test
+### Test
 
-| Metric  |  Score |
-| ------- | -----: |
-| MRR     | 0.2466 |
-| MR      | 397.23 |
-| Hits@1  | 0.1763 |
+| Metric | Score |
+|---------|------:|
+| MRR | 0.2466 |
+| MR | 397.23 |
+| Hits@1 | 0.1763 |
 | Hits@10 | 0.3914 |
+
+---
+
+## DistMult (Bonus)
+
+### Validation
+
+| Metric | Score |
+|---------|------:|
+| MRR | 0.0659 |
+| MR | 2603.98 |
+| Hits@1 | 0.0289 |
+| Hits@10 | 0.1364 |
+
+### Test
+
+| Metric | Score |
+|---------|------:|
+| MRR | 0.0643 |
+| MR | 2620.12 |
+| Hits@1 | 0.0274 |
+| Hits@10 | 0.1359 |
 
 ---
 
@@ -111,10 +163,12 @@ precog-graphs-transe/
 │
 ├── images/
 │   ├── dataset_statistics.png
-│   └── training_loss.png
+│   ├── training_loss.png
+│   └── distmult_training_loss.png
 │
 ├── notebooks/
-│   └── 01_eda.ipynb
+│   ├── 01_eda.ipynb
+│   └── 02_DistMult.ipynb
 │
 ├── report/
 │   └── report.pdf
@@ -131,7 +185,7 @@ precog-graphs-transe/
 Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/precog-graphs-transe.git
+git clone https://github.com/Dhananjay20000/precog-graphs-transe.git
 ```
 
 Move into the project directory
@@ -140,7 +194,7 @@ Move into the project directory
 cd precog-graphs-transe
 ```
 
-Install the dependencies
+Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -150,91 +204,115 @@ pip install -r requirements.txt
 
 # Running the Project
 
-Open the notebook
+## TransE
+
+Open
 
 ```
 notebooks/01_eda.ipynb
 ```
 
-Run all notebook cells sequentially.
+Run all notebook cells.
 
-The notebook includes:
+---
 
-* Dataset loading
-* Dataset visualization
-* TransE implementation
-* Model training
-* Evaluation
-* Training loss visualization
+## DistMult
+
+Open
+
+```
+notebooks/02_DistMult.ipynb
+```
+
+Run all notebook cells.
 
 ---
 
 # Visualizations
 
-## Dataset Statistics
+The repository includes:
 
-The repository contains a bar chart summarizing the number of entities, relations, and triples in the FB15k-237 dataset.
-
-Image:
+### Dataset Statistics
 
 ```
 images/dataset_statistics.png
 ```
 
+Displays:
+
+- Number of entities
+- Number of relations
+- Training triples
+- Validation triples
+- Test triples
+
 ---
 
-## Training Loss
-
-The repository also contains the training loss curve over 10 epochs.
-
-Image:
+### TransE Training Loss
 
 ```
 images/training_loss.png
 ```
 
+Shows the TransE loss curve over training epochs.
+
+---
+
+### DistMult Training Loss
+
+```
+images/distmult_training_loss.png
+```
+
+Shows the DistMult training loss over training epochs.
+
 ---
 
 # Libraries Used
 
-* Python 3
-* PyTorch
-* PyTorch Geometric
-* NumPy
-* Matplotlib
-* Scikit-learn
+- Python 3
+- PyTorch
+- PyTorch Geometric
+- NumPy
+- Matplotlib
+- NetworkX
+- Scikit-learn
+- tqdm
 
 ---
 
 # Future Improvements
 
-Possible future work includes:
+Potential future work includes:
 
-* Hyperparameter tuning
-* Longer training
-* Filtered evaluation
-* TransH
-* RotatE
-* ComplEx
-* DistMult
+- Hyperparameter tuning
+- Filtered evaluation
+- Larger embedding dimensions
+- Longer training
+- RotatE
+- ComplEx
+- ConvE
+- R-GCN
 
 ---
 
 # References
 
-1. Bordes, A., Usunier, N., Garcia-Duran, A., Weston, J., & Yakhnenko, O. (2013). *Translating Embeddings for Modeling Multi-relational Data*. NeurIPS.
+1. Bordes et al. (2013). *Translating Embeddings for Modeling Multi-relational Data.*
 
-2. PyTorch Documentation
-   https://pytorch.org/
+2. Yang et al. (2015). *Embedding Entities and Relations for Learning and Inference in Knowledge Bases.*
 
-3. PyTorch Geometric Documentation
-   https://pytorch-geometric.readthedocs.io/
+3. PyTorch Documentation  
+https://pytorch.org/
 
-4. FB15k-237 Dataset
-   https://github.com/DeepGraphLearning/KnowledgeGraphEmbedding
+4. PyTorch Geometric Documentation  
+https://pytorch-geometric.readthedocs.io/
 
-5. Google Colab
-   https://colab.research.google.com/
+5. FB15k-237 Dataset  
+https://github.com/DeepGraphLearning/KnowledgeGraphEmbedding
+
+6. Google Colab  
+https://colab.research.google.com/
 
 ---
 
