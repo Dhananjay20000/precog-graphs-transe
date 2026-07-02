@@ -118,19 +118,19 @@ Characteristics:
 
 | Metric | Score |
 |---------|------:|
-| MRR | 0.2532 |
-| MR | 387.16 |
-| Hits@1 | 0.1831 |
-| Hits@10 | 0.4001 |
+| MRR | 0.2460 |
+| MR | 600.18 |
+| Hits@1 | 0.1798 |
+| Hits@10 | 0.3819 |
 
 ### Test
 
 | Metric | Score |
 |---------|------:|
-| MRR | 0.2466 |
-| MR | 397.23 |
-| Hits@1 | 0.1763 |
-| Hits@10 | 0.3914 |
+| MRR | 0.2384 |
+| MR | 616.91 |
+| Hits@1 | 0.1724 |
+| Hits@10 | 0.3724 |
 
 ---
 
@@ -140,19 +140,19 @@ Characteristics:
 
 | Metric | Score |
 |---------|------:|
-| MRR | 0.0659 |
-| MR | 2603.98 |
-| Hits@1 | 0.0289 |
-| Hits@10 | 0.1364 |
+| MRR | 0.1164 |
+| MR | 2782.88 |
+| Hits@1 | 0.0747 |
+| Hits@10 | 0.2008 |
 
 ### Test
 
 | Metric | Score |
 |---------|------:|
-| MRR | 0.0643 |
-| MR | 2620.12 |
-| Hits@1 | 0.0274 |
-| Hits@10 | 0.1359 |
+| MRR | 0.1158 |
+| MR | 2747.08 |
+| Hits@1 | 0.0743 |
+| Hits@10 | 0.2009 |
 
 ---
 
@@ -171,7 +171,7 @@ precog-graphs-transe/
 │   └── 02_DistMult.ipynb
 │
 ├── report/
-│   └── report.pdf
+│   └── Precog_Report.pdf
 │
 ├── README.md
 ├── requirements.txt
